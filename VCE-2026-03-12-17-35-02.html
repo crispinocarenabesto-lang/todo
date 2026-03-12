@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Bachelor of Scince in Information and Communication Technology(BSIT) Grading System</title>
+
+<style>
+body{
+font-family: Arial;
+background:#f4f4f4;
+text-align:center;
+}
+
+.container{
+width:750px;
+margin:auto;
+margin-top:30px;
+background:silver;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 10px gray;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th, td{
+border:1px solid black;
+padding:8px;
+}
+
+input{
+width:70px;
+}
+
+button{
+margin-top:15px;
+padding:10px 20px;
+background:#007BFF;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Bachelor of Scince in Information and Communication Technology(BSIT) Grading System</h2>
+
+<label>Name:</label>
+<input type="text" id="name"><br><br>
+
+<label>Section:</label>
+<input type="text" id="section"><br><br>
+
+<table>
+
+<tr>
+<th>Subject</th>
+<th>Prelim</th>
+<th>Midterm</th>
+<th>Final</th>
+</tr>
+
+<tr>
+<td>SA</td>
+<td><input type="number" id="sa_pre"></td>
+<td><input type="number" id="sa_mid"></td>
+<td><input type="number" id="sa_fin"></td>
+</tr>
+
+<tr>
+<td>IT ELEC 3</td>
+<td><input type="number" id="it3_pre"></td>
+<td><input type="number" id="it3_mid"></td>
+<td><input type="number" id="it3_fin"></td>
+</tr>
+
+<tr>
+<td>IAS</td>
+<td><input type="number" id="ias_pre"></td>
+<td><input type="number" id="ias_mid"></td>
+<td><input type="number" id="ias_fin"></td>
+</tr>
+
+<tr>
+<td>IT ELEC 4</td>
+<td><input type="number" id="it4_pre"></td>
+<td><input type="number" id="it4_mid"></td>
+<td><input type="number" id="it4_fin"></td>
+</tr>
+
+<tr>
+<td>CAPSTONE 301</td>
+<td><input type="number" id="cap_pre"></td>
+<td><input type="number" id="cap_mid"></td>
+<td><input type="number" id="cap_fin"></td>
+</tr>
+
+<tr>
+<td>SIA</td>
+<td><input type="number" id="sia_pre"></td>
+<td><input type="number" id="sia_mid"></td>
+<td><input type="number" id="sia_fin"></td>
+</tr>
+
+</table>
+
+<button onclick="computeAverage()">Compute Average</button>
+
+<h3 id="result"></h3>
+
+</div>
+
+<script>
+
+function computeAverage(){
+
+let prelimAvg = (
+Number(sa_pre.value) +
+Number(it3_pre.value) +
+Number(ias_pre.value) +
+Number(it4_pre.value) +
+Number(cap_pre.value) +
+Number(sia_pre.value)
+) / 6;
+
+let midtermAvg = (
+Number(sa_mid.value) +
+Number(it3_mid.value) +
+Number(ias_mid.value) +
+Number(it4_mid.value) +
+Number(cap_mid.value) +
+Number(sia_mid.value)
+) / 6;
+
+let finalAvg = (
+Number(sa_fin.value) +
+Number(it3_fin.value) +
+Number(ias_fin.value) +
+Number(it4_fin.value) +
+Number(cap_fin.value) +
+Number(sia_fin.value)
+) / 6;
+
+document.getElementById("result").innerHTML =
+"Prelim Average: " + prelimAvg.toFixed(2) + "<br>" +
+"Midterm Average: " + midtermAvg.toFixed(2) + "<br>" +
+"Final Average: " + finalAvg.toFixed(2);
+
+}
+
+</script>
+
+</body>
+</html>
